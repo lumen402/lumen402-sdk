@@ -1,124 +1,220 @@
-![Echo Header](./imgs/header_gif.gif)
+# Lumen402 SDK
 
 <div align="center">
-  
-# Echo
+
+**User-pays payment infrastructure for x402 protocol. Users pay for their own usage—you never front costs.**
+
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+
+[Documentation](https://lumen402.com/docs) • [Live Demo](https://lumen402.com/dapp) • [Website](https://lumen402.com)
 
 </div>
 
-  <div align="center">
-    
-  [![Discord](https://img.shields.io/discord/1382120201713352836?style=flat&logo=discord&logoColor=white&label=Discord)](https://discord.gg/merit) 
-  ![X (formerly Twitter) Follow](https://img.shields.io/twitter/follow/merit_systems) 
-  [![GitHub Repo stars](https://img.shields.io/github/stars/Merit-Systems/echo?style=social)](https://github.com/Merit-Systems/echo) 
-  [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-
-  </div>
-
-**User-pays AI infrastructure. Drop in Echo, users pay for their own usage—you never front costs.**
-
-Skip the hard choice between fronting API costs, high-friction BYOK flows, or building billing from scratch.
-
-[Read the docs](https://echo.merit.systems/docs) | [Live demo](https://echo-next-image.vercel.app/) | [Read our announcement](https://www.merit.systems/blog/echo)
-
 ## The Problem
 
-Building AI apps forces you to pick your poison:
+Building decentralized payment apps forces you to pick your poison:
 
-| Approach           | Developer Cost          | User Experience        | Revenue Model            |
-| ------------------ | ----------------------- | ---------------------- | ------------------------ |
-| **BYOK**           | None (but no revenue)   | Complex key management | None                     |
-| **Dev API Key**    | Unpredictable burn rate | Simple                 | Need metering + billing  |
-| **Bill End Users** | Weeks building infra    | Simple                 | Auth + Stripe + metering |
+| Approach | Developer Cost | User Experience | Revenue Model |
+|----------|----------------|-----------------|---------------|
+| **Prepay Model** | High burn rate | Simple | Need billing + metering |
+| **User Keys** | None (no revenue) | Complex setup | None |
+| **Wallets** | Infrastructure costs | Simple | Auth + payment processing |
 
-Echo eliminates all three problems.
+Lumen402 SDK eliminates all three problems.
 
-## How Echo Works
+## How It Works
 
-Replace your AI SDK imports with Echo. Users authenticate once, get a balance, and pay for their own usage. You set a markup and earn revenue automatically.
+Replace traditional payment SDKs with Lumen402. Users authenticate once, get a balance, and pay for their own usage. You set a markup and earn revenue automatically via x402 protocol.
 
 **Before:**
 
 ```typescript
-// Option 1: Front costs yourself
-import { openai } from '@ai-sdk/openai';
-import { generateText } from 'ai';
-const response = await generateText({
-  model: openai('gpt-5'),
-  'YOUR-API-KEY',
-  prompt: '...'
+// You front costs or manage complex payment flows
+import { someService } from 'some-sdk';
+const response = await someService({
+  apiKey: 'YOUR-KEY',
+  data: '...'
 });
-
 ```
 
 **After:**
 
 ```typescript
-// Users pay, you earn markup, zero infrastructure
-import { useEchoModelProviders } from '@merit-systems/echo-react-sdk';
-import { generateText } from 'ai';
+// Users pay via x402, you earn markup, zero infrastructure
+import { useLumen402 } from '@lumen402/sdk';
 
-const { openai } = useEchoModelProviders();
-const response = await generateText({
-  model: openai('gpt-5'),
-  prompt: '...',
+const { service } = useLumen402();
+const response = await service({
+  data: '...',
 });
 ```
 
 ## Quick Start
 
 ```bash
-pnpx echo-start@latest
+pnpm add @lumen402/sdk
 ```
 
-Creates a new app with Echo pre-configured. Live in 2 minutes.
+Creates a new app with Lumen402 SDK pre-configured.
 
-## Why Echo?
+## Why Lumen402?
 
-**No hosting costs** - Users pay providers directly through Echo. You never proxy requests or front bills.
+**No hosting costs** - Users pay directly through x402 protocol. You never proxy requests or front bills.
 
-**Better UX** - One OAuth login replaces complex BYOK flows. Users get a universal balance across all Echo apps.
+**Better UX** - One wallet connection replaces complex payment flows. Users get a universal balance across all x402 apps.
 
-**Instant revenue** - Set a markup percentage. Every token generates profit automatically.
+**Instant revenue** - Set a markup percentage. Every transaction generates profit automatically.
 
-**Zero infrastructure** - No payment processing, no usage tracking, no key validation. Echo handles it all.
+**Zero infrastructure** - No payment processing, no usage tracking, no key management. Lumen402 handles it all.
 
-## Core
+## Features
 
-- [Echo Control](./packages/app/control): Next.js app for [echo.merit.systems](https://echo.merit.systems). Hosted site and api routes.
-- [Echo Server](./packages/app/server): Express server for router.echo.merit.systems. Proxy for routing and metering LLM requests from clients.
+- **Multi-Chain Support** - Base, Polygon, BSC, Peaq, Solana, Sei
+- **Real-time Payments** - Instant USDC payments via x402 protocol
+- **Service Discovery** - Automatic discovery of available services
+- **Built-in Wallet** - WalletConnect and direct wallet integration
+- **TypeScript First** - Full type safety and autocomplete
 
-## SDKs
+## Architecture
 
-- [Echo TS SDK](./packages/sdk/ts) Typescript SDK that all the framework specific SDKs are built on top of.
-- [Echo Next.js SDK](./packages/sdk/next) SDK for simple Next.js 15+ App Router integration.
-- [Echo React SDK](./packages/sdk/react) SDK for simple React client side SPA integration.
+The Lumen402 SDK is built on top of the x402 payment protocol, providing:
+
+- **Client SDKs** - React, Next.js, TypeScript integrations
+- **Service Registry** - Decentralized service discovery
+- **Payment Router** - Optimal routing across chains
+- **Facilitator Network** - Trustless payment processing
+
+## Installation
+
+### React
+
+```bash
+pnpm add @lumen402/react-sdk
+```
+
+```typescript
+import { Lumen402Provider, useLumen402 } from '@lumen402/react-sdk';
+
+function App() {
+  return (
+    <Lumen402Provider>
+      <YourApp />
+    </Lumen402Provider>
+  );
+}
+```
+
+### Next.js
+
+```bash
+pnpm add @lumen402/next-sdk
+```
+
+```typescript
+import { Lumen402Provider } from '@lumen402/next-sdk';
+
+export default function RootLayout({ children }) {
+  return (
+    <Lumen402Provider>
+      {children}
+    </Lumen402Provider>
+  );
+}
+```
+
+### TypeScript
+
+```bash
+pnpm add @lumen402/typescript-sdk
+```
+
+```typescript
+import { Lumen402Client } from '@lumen402/typescript-sdk';
+
+const client = new Lumen402Client({
+  chain: 'base',
+  userAddress: '0x...'
+});
+```
+
+## Documentation
+
+Full documentation available at [lumen402.com/docs](https://lumen402.com/docs)
+
+- [Getting Started](https://lumen402.com/docs/introduction)
+- [API Reference](https://lumen402.com/docs/api-reference)
+- [Examples](https://lumen402.com/docs/examples)
+- [x402 Protocol](https://lumen402.com/docs/x402-protocol)
 
 ## Examples
 
-- [Echo Next.js Example](./packages/sdk/examples/next)
-- [Echo React SDK](./packages/sdk/examples/vite)
+### Discover Services
 
-## Templates
-
-Get started quickly with `echo-start`:
-
-```bash
-pnpx echo-start gen-ai-app
+```typescript
+const { discover } = useLumen402();
+const services = await discover({ category: 'AI' });
 ```
 
-Available templates:
+### Make Payment
 
-- **[next](./templates/next)** - Next.js application with Echo
-- **[react](./templates/react)** - Vite React application with Echo
-- **[nextjsChatbot](./templates/nextjs-chatbot)** - Next.js with Echo and Vercel AI SDK
-- **[assistantUi](./templates/assistant-ui)** - Next.js with Echo and Assistant UI
+```typescript
+const { pay } = useLumen402();
+const result = await pay({
+  serviceId: 'svc_123',
+  amount: '1.00'
+});
+```
 
-Or run `npx echo-start my-app` to choose interactively.
+### Verify Transaction
 
-# Development
+```typescript
+const { verify } = useLumen402();
+const verified = await verify({
+  txHash: '0xabc...'
+});
+```
 
-Fill out `packages/app/control/.env` and `packages/app/server/.env`. Then...
+## Development
 
-- `pnpm i`
-- `pnpm dev`
+This is a monorepo containing:
+
+- `packages/sdk/ts` - Core TypeScript SDK
+- `packages/sdk/react` - React SDK
+- `packages/sdk/next` - Next.js SDK
+- `packages/app/control` - Dashboard and control panel
+- `packages/app/server` - Backend aggregator service
+
+### Setup
+
+```bash
+pnpm install
+pnpm dev
+```
+
+## Contributing
+
+We welcome contributions! Please see [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
+
+## Credits
+
+This SDK is based on [Echo](https://github.com/Merit-Systems/echo) by Merit Systems, adapted for the x402 payment protocol.
+
+## License
+
+MIT License - see [LICENSE](./LICENSE) for details
+
+## Links
+
+- **Website**: https://lumen402.com
+- **Documentation**: https://lumen402.com/docs
+- **Marketplace**: https://lumen402.com/dapp
+- **GitHub**: https://github.com/lumen402
+
+---
+
+<div align="center">
+
+Built with ❤️ by the Lumen402 team
+
+</div>
